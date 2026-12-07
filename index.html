@@ -1,1 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b101b">
+<title>Shashank & Gargi | A Forever Beginning</title>
+<style>
+:root{--wine:#2b101b;--wine2:#421b2b;--gold:#d8b779;--cream:#fff8ed;--muted:#e9d9c5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--wine);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+.page{min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#653246 0%,var(--wine) 54%,#180a11 100%)}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 18%,#d8b77922 0 2px,transparent 3px),radial-gradient(circle at 85% 28%,#d8b77922 0 2px,transparent 3px);background-size:110px 130px}
+main{position:relative;max-width:920px;margin:auto;padding:32px 20px 56px;text-align:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}
+.ornament{color:var(--gold);font-size:22px;margin:12px 0}
+h1{font-weight:400;font-size:clamp(42px,8vw,76px);line-height:1.04;margin:16px 0 10px;color:#f7e5c8}
+.amp{font-style:italic;color:var(--gold)}
+.tagline{font-size:clamp(14px,2.4vw,18px);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.hero{border:1px solid #d8b77966;border-radius:220px 220px 18px 18px;padding:44px 18px 32px;margin:30px auto 26px;max-width:720px;background:linear-gradient(180deg,#ffffff0a,#ffffff02);box-shadow:0 0 60px #0004}
+.date{font:12px Arial,sans-serif;letter-spacing:.32em;color:var(--gold);margin:0 0 24px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:600px;margin:0 auto}
+.unit{padding:16px 5px;border-right:1px solid #d8b77955}.unit:last-child{border:0}
+.number{font-size:clamp(34px,7vw,58px);font-variant-numeric:tabular-nums;color:#fff0d4;line-height:1}
+.label{font:10px Arial,sans-serif;letter-spacing:.2em;color:var(--gold);margin-top:10px}
+.message{font-size:16px;color:var(--muted);margin:24px 0 0}
+.section-title{font-size:28px;font-weight:400;color:#f7e5c8;margin:52px 0 8px}
+.sub{font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px auto 0;text-align:left}
+.event{border:1px solid #d8b77966;border-radius:14px;padding:20px 17px;background:#ffffff08}
+.event .day{font:11px Arial,sans-serif;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.event h3{font-size:22px;font-weight:400;margin:10px 0 8px;color:#fff0d4}
+.event p{font:13px/1.5 Arial,sans-serif;color:var(--muted);margin:0}
+.footer{margin-top:48px;color:var(--muted);font-size:14px;line-height:1.7}
+.heart{color:var(--gold)}
+@media(max-width:640px){main{padding:24px 14px 42px}.hero{padding:36px 10px 26px;margin-top:24px}.countdown{gap:0}.unit{padding:12px 2px}.label{font-size:8px;letter-spacing:.12em}.events{grid-template-columns:1fr}.event{text-align:center}.section-title{margin-top:42px}}
+</style>
+</head>
+<body>
+<div class="page"><div class="glow"></div>
+<main>
+  <div class="eyebrow">Together with our families</div>
+  <div class="ornament">✦ ❧ ✦</div>
+  <div class="tagline">A celebration of love</div>
+  <h1>Shashank <span class="amp">&</span> Gargi</h1>
+  <div class="tagline">A forever beginning</div>
 
+  <section class="hero" aria-label="Wedding countdown">
+    <p class="date">12 · 02 · 2027 &nbsp; | &nbsp; NAGPUR</p>
+    <div class="eyebrow">The countdown to our forever</div>
+    <div class="countdown" id="countdown">
+      <div class="unit"><div class="number" id="days">--</div><div class="label">DAYS</div></div>
+      <div class="unit"><div class="number" id="hours">--</div><div class="label">HOURS</div></div>
+      <div class="unit"><div class="number" id="minutes">--</div><div class="label">MINUTES</div></div>
+      <div class="unit"><div class="number" id="seconds">--</div><div class="label">SECONDS</div></div>
+    </div>
+    <p class="message" id="message">Every moment brings us closer to forever.</p>
+  </section>
+
+  <div class="sub">Save the celebrations</div>
+  <h2 class="section-title">Wedding Festivities</h2>
+  <div class="events">
+    <article class="event"><div class="day">10 February 2027</div><h3>Sangeet</h3><p>An evening of music, dance and celebration.</p></article>
+    <article class="event"><div class="day">11 February 2027</div><h3>Haldi & Reception</h3><p>A day filled with colour, blessings and joy.</p></article>
+    <article class="event"><div class="day">12 February 2027</div><h3>The Wedding</h3><p>Two hearts, one promise, a lifetime together.</p></article>
+  </div>
+  <div class="footer">
+    With love, we can't wait to celebrate with you.<br>
+    <span class="heart">♥</span> Shashank & Gargi <span class="heart">♥</span>
+  </div>
+</main></div>
+<script>
+(function(){
+  // Countdown targets midnight at the start of the wedding date in India (IST).
+  const target = new Date('2027-02-12T00:00:00+05:30').getTime();
+  const ids = ['days','hours','minutes','seconds'];
+  function update(){
+    const diff = target - Date.now();
+    if(diff <= 0){
+      ids.forEach(id => document.getElementById(id).textContent = '00');
+      document.getElementById('message').textContent = 'The day is here! Let the celebrations begin.';
+      return;
+    }
+    const values = [
+      Math.floor(diff / 86400000),
+      Math.floor((diff % 86400000) / 3600000),
+      Math.floor((diff % 3600000) / 60000),
+      Math.floor((diff % 60000) / 1000)
+    ];
+    ids.forEach((id,i) => document.getElementById(id).textContent = String(values[i]).padStart(2,'0'));
+  }
+  update(); setInterval(update,1000);
+})();
+</script>
+</body></html>
