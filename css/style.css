@@ -25,3 +25,18 @@ main{max-width:1000px;margin:auto;padding:60px 22px 70px;scroll-margin-top:78px}
 .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.contact-card{padding:25px;border:1px solid var(--line);background:white;text-align:center}.contact-card h3{font-weight:400;font-size:23px;color:var(--wine);margin:0 0 8px}.contact-card p{font:13px Arial,sans-serif;color:var(--muted);line-height:1.6}.contact-card a,.button{display:inline-block;margin-top:10px;padding:11px 17px;background:var(--wine);color:white;text-decoration:none;font:11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;border-radius:2px}.contact-card a:hover,.button:hover{background:var(--wine2)}
 footer{background:var(--wine);color:#e9d9c5;text-align:center;padding:32px 18px;font-size:14px;line-height:1.7}footer strong{color:var(--gold);font-weight:400}
 @media(max-width:720px){.nav-wrap{flex-wrap:wrap}.menu-toggle{display:block}nav{display:none;width:100%;padding:8px 0 4px;gap:15px}nav.open{display:flex}nav a{font-size:10px}.hero{padding:58px 14px}.count-wrap{padding:24px 8px}.count-label{font-size:8px;letter-spacing:.12em}.event-grid{grid-template-columns:1fr}.gallery-grid,.contact-grid{grid-template-columns:1fr}main{padding:45px 16px 55px}.story-copy{font-size:16px}}
+
+/* Our Story: elegant teaser and expandable full story */
+.story-highlight{text-align:center;max-width:680px;margin:0 auto}
+.story-highlight p{margin:0 auto 18px}
+.story-highlight .story-lead{font-size:clamp(19px,3vw,24px);line-height:1.65;color:var(--wine)}
+.story-highlight .story-teaser{max-width:590px;color:var(--muted);font-size:15px;line-height:1.8}
+.story-highlight h3{margin:18px 0 14px}
+.story-toggle{display:inline-flex;align-items:center;gap:16px;margin-top:12px;padding:13px 21px;border:1px solid var(--gold);border-radius:30px;background:var(--wine);color:#fff8ed;font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}
+.story-toggle:hover{background:var(--wine2);transform:translateY(-2px);box-shadow:0 8px 20px #32152222}
+.toggle-icon{font-size:18px;line-height:1;color:var(--gold)}
+.story-full{margin-top:28px;border-top:1px solid var(--line);overflow:hidden}
+.story-full-inner{padding-top:28px;animation:storyReveal .65s ease both}
+.story-full[hidden]{display:none}
+@keyframes storyReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.story-full-inner{animation:none}.story-toggle{transition:none}}

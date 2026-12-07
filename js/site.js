@@ -11,6 +11,16 @@
  const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("nav");
  if(toggle&&nav){toggle.addEventListener("click",()=>{nav.classList.toggle("open");toggle.setAttribute("aria-expanded",nav.classList.contains("open")?"true":"false")});}
  document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle?.setAttribute("aria-expanded","false")}));
+ const storyButton=document.querySelector(".story-toggle"),fullStory=document.querySelector("#full-story");
+ if(storyButton&&fullStory){
+  storyButton.addEventListener("click",()=>{
+   const opening=fullStory.hidden;
+   fullStory.hidden=!opening;
+   storyButton.setAttribute("aria-expanded",opening?"true":"false");
+   storyButton.querySelector("span:first-child").textContent=opening?"Show less":"Read our full story";
+   storyButton.querySelector(".toggle-icon").textContent=opening?"−":"＋";
+  });
+ }
  const sections=[...document.querySelectorAll("main[id],section[id]")], links=[...document.querySelectorAll("nav a")];
  function active(){let current="home";sections.forEach(s=>{if(window.scrollY+140>=s.offsetTop)current=s.id});links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+current));}
  window.addEventListener("scroll",active,{passive:true});active();
