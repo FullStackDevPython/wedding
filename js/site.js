@@ -11,23 +11,6 @@
  const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector("nav");
  if(toggle&&nav){toggle.addEventListener("click",()=>{nav.classList.toggle("open");toggle.setAttribute("aria-expanded",nav.classList.contains("open")?"true":"false")});}
  document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle?.setAttribute("aria-expanded","false")}));
- // Expand/collapse the full story. Delegation keeps the control reliable
- // even if the story markup is adjusted later.
- document.addEventListener("click",function(event){
-  const button=event.target.closest(".story-toggle");
-  if(!button)return;
-  const fullStory=document.getElementById("full-story");
-  if(!fullStory)return;
-  const opening=fullStory.getAttribute("data-open")!=="true";
-  fullStory.setAttribute("data-open",opening?"true":"false");
-  fullStory.hidden=!opening;
-  fullStory.style.display=opening?"block":"none";
-  button.setAttribute("aria-expanded",opening?"true":"false");
-  const label=button.querySelector("span:first-child");
-  const icon=button.querySelector(".toggle-icon");
-  if(label)label.textContent=opening?"Show less":"Read our full story";
-  if(icon)icon.textContent=opening?"−":"＋";
- });
  const sections=[...document.querySelectorAll("main[id],section[id]")], links=[...document.querySelectorAll("nav a")];
  function active(){let current="home";sections.forEach(s=>{if(window.scrollY+140>=s.offsetTop)current=s.id});links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+current));}
  window.addEventListener("scroll",active,{passive:true});active();
